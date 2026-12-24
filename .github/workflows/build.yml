@@ -1,0 +1,25 @@
+on:
+  workflow_dispatch: {}
+  push: {}
+  schedule:
+    - cron: "0 3 * * *"
+jobs:
+  build:
+    permissions:
+      contents: read
+      packages: write
+    runs-on: ubuntu-26.04
+    steps:
+    - uses: actions/checkout@v4
+    - uses: redhat-actions/buildah-build@v3
+      with:
+        tags: 45 latest
+        image: gmankablue
+        containerfiles: Containerfile
+    - uses: redhat-actions/push-to-registry@v3
+      with:
+        tags: 45 latest
+        image: gmankablue
+        registry: quay.io/gmanka
+        username: gmankab
+        password: ${{ secrets.QUAY_TOKEN }}
